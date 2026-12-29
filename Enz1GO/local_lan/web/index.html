@@ -1,0 +1,44 @@
+
+﻿<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enz1GO LAN</title><style>
+:root{color-scheme:dark;--bg:#101318;--panel:#1a2029;--line:#303846;--muted:#9ba8b8;--text:#edf3fa;--accent:#78a9ff;--green:#57d69a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,Segoe UI,sans-serif}main{width:min(920px,100%);margin:auto;padding:20px 14px 40px}
+h1{font-size:27px;margin:0 0 4px}h2{font-size:19px;margin:0 0 12px}.sub{color:var(--muted);margin:0 0 20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select,button{font:inherit;border-radius:10px;padding:11px 12px;border:1px solid var(--line);background:#0f141b;color:var(--text)}
+input,select{min-width:0;flex:1}button{background:#263c60;border-color:#41669e;cursor:pointer;font-weight:650}
+.small{font-size:13px;color:var(--muted)}.status{margin-top:10px;padding:10px 12px;border-radius:10px;background:#10161e;white-space:pre-wrap;overflow-wrap:anywhere}
+.good{color:var(--green)}.bad{color:var(--red)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.game{padding:12px;border:1px solid var(--line);border-radius:12px;background:#121923}.game strong{display:block}.tag{display:inline-block;font-size:12px;color:#b8c8dd;margin-top:5px}
+.list{display:grid;gap:8px}.room{border:1px solid var(--line);border-radius:10px;padding:10px}
+@media(max-width:520px){main{padding:16px 10px 30px}.panel{padding:13px}h1{font-size:24px}.row>*{width:100%}}
+</style></head><body><main>
+<h1>Enz1GO LAN</h1><p class="sub">Локальный тестовый клиент · телефон и ПК в одной Wi-Fi сети</p>
+<section class="panel"><h2>1. Подключение</h2><div class="row"><input id="base" aria-label="Адрес сервера"><button id="connect">Проверить связь</button></div>
+<div id="status" class="status">Введите IP ПК. Если страница открыта с сервера, адрес будет подставлен автоматически.</div>
+<p class="small">ПК слушает 0.0.0.0:8080. На телефоне нужен локальный IP ПК, не 0.0.0.0.</p></section>
+<section class="panel"><div class="row" style="justify-content:space-between"><h2>2. Каталог мини-игр</h2><button id="reload">Обновить</button></div>
+<p id="meta" class="small">Каталог загружается после соединения.</p><div class="row"><select id="games"><option value="">Выберите игру</option></select><button id="create">Создать тест-комнату</button></div>
+<div id="info" class="status">Выберите игру.</div><div id="grid" class="grid" style="margin-top:12px"></div></section>
+<section class="panel"><div class="row" style="justify-content:space-between"><h2>3. Локальные комнаты</h2><button id="roomsReload">Обновить</button></div><div id="rooms" class="list small">Комнат пока нет.</div></section>
+<section class="panel"><h2>4. РРіСЂРѕРІРѕР№ С‚СЂР°РЅСЃРїРѕСЂС‚</h2><div id="transport" class="status">РћР¶РёРґР°РЅРёРµ СЃРѕРµРґРёРЅРµРЅРёСЏ.</div>
+<p class="small">UDP 19133 — тестовый E1PING/E1PONG. Это не RakNet и не настоящий порт матча.</p></section>
+<p class="small">Enz1GO 0.1 · protocol discovery build</p></main>
+<script>
+const $=id=>document.getElementById(id),base=$('base');base.value=location.protocol.startsWith('http')?location.origin:'http://192.168.1.100:8080';
+let games=[];
+function apiurl(p){return base.value.replace(/\/$/,'')+p}
+async function api(p,o={}){const r=await fetch(apiurl(p),{...o,headers:{'Content-Type':'application/json',...(o.headers||{})}});const d=await r.json();if(!r.ok)throw Error(d.error||('HTTP '+r.status));return d}
+function setStatus(t,ok){$('status').textContent=t;$('status').className='status '+(ok?'good':'bad')}
+async function loadGames(){const d=await api('/api/v1/games');games=d.games;$('meta').textContent=d.count+' игр · источник: '+d.source+' · '+(d.is_live_catalogue?'live':'статический список сборки');
+const sel=$('games');sel.innerHTML='<option value="">Выберите игру</option>';for(const g of games){const o=document.createElement('option');o.value=g.id;o.textContent=(g.name.ru||g.name.en||g.id)+' ('+g.id+')';sel.append(o)}
+const grid=$('grid');grid.innerHTML='';for(const g of games.slice(0,20)){const el=document.createElement('div');el.className='game';const t=document.createElement('strong');t.textContent=g.name.ru||g.name.en||g.id;el.append(t);const sub=document.createElement('div');sub.className='small';sub.textContent=(g.name.en||'')+' · '+g.id;el.append(sub);const tag=document.createElement('span');tag.className='tag';tag.textContent=g.has_asset_folder?'resources в base APK':'resources не найдены в сканированной папке';el.append(tag);grid.append(el)}}
+async function loadRooms(){const d=await api('/api/v1/rooms');const box=$('rooms');box.innerHTML='';if(!d.rooms.length){box.textContent='Комнат пока нет.';return}for(const r of d.rooms){const e=document.createElement('div');e.className='room';e.textContent=r.game_name+' · '+r.room_id+' · '+r.status;box.append(e)}}
+async function connect(){try{const s=await api('/api/v1/status');await api('/api/v1/client/hello',{method:'POST',body:JSON.stringify({client_name:'Enz1GO mobile web client'})});setStatus('Связь есть · '+s.server+' '+s.version+' · ПК '+s.lan_ip,true);
+$('transport').textContent='HTTP: '+s.listeners.http.bind+':'+s.listeners.http.port+'\nUDP diagnostic: '+s.listeners.udp_diagnostic.bind+':'+s.listeners.udp_diagnostic.port+'\nGame transport: '+s.game_transport.status+'\n'+s.game_transport.note;await loadGames();await loadRooms()}catch(e){setStatus('Нет соединения: '+e.message,false)}}
+$('connect').onclick=connect;$('reload').onclick=loadGames;$('roomsReload').onclick=loadRooms;
+$('create').onclick=async()=>{const id=$('games').value;if(!id){$('info').textContent='Сначала выберите игру.';return}try{const d=await api('/api/v1/rooms',{method:'POST',body:JSON.stringify({game_id:id})});$('info').textContent='Тест-комната создана: '+d.room.room_id+'\n'+d.room.note;await loadRooms()}catch(e){$('info').textContent=e.message}};
+$('games').onchange=()=>{const g=games.find(x=>x.id===$('games').value);if(g)$('info').textContent=(g.name.ru||g.name.en)+' · '+g.id+'\n'+(g.has_asset_folder?'В APK найдена отдельная папка игровых скриптов.':'Папка скриптов для этой игры в просканированной директории не найдена.')};
+if(location.protocol.startsWith('http'))connect();
+</script></body></html>

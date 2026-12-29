@@ -1,0 +1,62 @@
+
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enz1GO · Server Admin</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131c2f;--line:#293952;--muted:#93a4bd;--text:#edf3ff;--blue:#3977de;--red:#ed4242;--green:#32c48d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 system-ui,Segoe UI,sans-serif}
+main{width:min(1200px,100%);margin:auto;padding:22px 16px 48px}h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 12px}
+.sub{color:var(--muted);margin:5px 0 20px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+input,select,button,textarea{font:inherit;color:var(--text);background:#0b1425;border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}
+input,select,textarea{width:100%}button{background:#23477d;border-color:#3765a4;cursor:pointer;font-weight:650}button.danger{background:#612d37;border-color:#91424d}button.good{background:#155c48;border-color:#23866a}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:9px}
+.status{background:#0b1425;border-radius:8px;padding:10px;margin-top:10px;white-space:pre-wrap;color:var(--muted)}
+.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;min-width:930px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}th{color:#a9bdd9;font-size:12px}
+td input,td select{min-width:75px;padding:7px}.actions{display:flex;gap:5px;flex-wrap:wrap}.actions button{padding:7px 9px;font-size:12px}
+.muted{color:var(--muted)}.red{color:#ff555d;font-weight:800}.hidden{display:none!important}.right{margin-left:auto}
+@media(max-width:600px){main{padding:14px 9px}h1{font-size:22px}.panel{padding:12px}}
+</style></head><body><main>
+<header class="row"><div><h1>Enz1GO · Server Admin</h1><p class="sub">Панель работает только на этом ПК · не в игровом клиенте</p></div><div class="right"><button id="logout" class="danger hidden">Выйти</button></div></header>
+<section id="login" class="panel"><h2>Вход администратора</h2><div class="grid"><input id="pass" type="password" placeholder="Bootstrap-пароль из data/admin_initial_password.txt"><button id="loginBtn">Войти</button></div><div id="loginStatus" class="status">Открой панель на самом ПК: http://127.0.0.1:8080/admin</div></section>
+<div id="dashboard" class="hidden">
+<section class="panel"><div class="row"><h2>Сервер</h2><button id="refresh" class="right">Обновить аккаунты</button></div><div id="overview" class="status">Загрузка...</div></section>
+<section class="panel"><h2>Создать аккаунт</h2><div class="grid">
+<input id="newName" placeholder="Логин (3-24 символа)"><input id="newPass" type="password" placeholder="Пароль (от 8 символов)">
+<select id="newRole"><option value="player">Игрок</option><option value="admin">Администратор</option></select><button id="create">Зарегистрировать</button>
+</div><div id="createStatus" class="status"></div></section>
+<section class="panel"><h2>Аккаунты и права</h2><p class="muted">Значение −1 означает неограниченный баланс. VIP — любое целое число от 0 и выше.</p>
+<div class="tablewrap"><table><thead><tr><th>ID / логин</th><th>Роль</th><th>GCubes</th><th>Dress Tokens</th><th>VIP</th><th>Блокировка</th><th>Действия</th></tr></thead><tbody id="accounts"></tbody></table></div></section>
+<section class="panel"><h2>Объявление в чат</h2><div class="grid"><select id="target"><option value="*">Все игры · глобально</option><option value="g1048">Sky Block (g1048)</option></select><textarea id="message" rows="3" maxlength="500" placeholder="Текст сообщения (до 500 символов)"></textarea><button id="broadcast">Отправить объявление</button></div>
+<div class="status"><span class="red">[SYSTEM]</span> <span id="preview">Предпросмотр сообщения появится здесь.</span></div><div id="broadcastStatus" class="status"></div></section>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);let token="",accounts=[];
+async function api(path,body){const r=await fetch(path,{method:body===undefined?"GET":"POST",headers:{"Content-Type":"application/json",...(token?{"Authorization":"Bearer "+token}:{})},body:body===undefined?undefined:JSON.stringify(body)});let j={};try{j=await r.json()}catch{}if(!r.ok)throw Error(j.error||"HTTP "+r.status);return j}
+function status(id,msg,good=false){$(id).textContent=msg;$(id).style.color=good?"#32c48d":"#ff8b8b"}
+function amount(v){return Number(v)===-1?"∞":String(v)}
+function show(){ $("login").classList.add("hidden");$("dashboard").classList.remove("hidden");$("logout").classList.remove("hidden");load()}
+async function login(){try{const d=await api("/api/v1/admin/login",{password:$("pass").value});token=d.token;show();status("loginStatus","Авторизация успешна",true)}catch(e){status("loginStatus",e.message)}}
+async function load(){try{const d=await api("/api/v1/admin/accounts");accounts=d.accounts;render();const s=await api("/api/v1/admin/overview");$("overview").textContent="Аккаунтов: "+s.accounts+" · администраторов: "+s.admins+" · объявлений: "+s.announcements+" · реализована игра: Sky Block (g1048)"}catch(e){status("createStatus",e.message)}}
+function render(){const root=$("accounts");root.replaceChildren();for(const a of accounts){const tr=document.createElement("tr");const td=(el)=>{const c=document.createElement("td");c.append(el);tr.append(c);return el};
+const name=document.createElement("div");name.textContent="#"+a.id+" · "+a.username;td(name);
+const role=document.createElement("select");for(const [v,t] of [["player","Игрок"],["admin","Админ"]]){const o=document.createElement("option");o.value=v;o.textContent=t;role.append(o)}role.value=a.role;td(role);
+const gc= document.createElement("input");gc.value=amount(a.gcubes);gc.title="−1 или ∞ = безлимит";td(gc);
+const dt=document.createElement("input");dt.value=amount(a.dress_tokens);td(dt);
+const vip=document.createElement("input");vip.type="number";vip.min="0";vip.value=a.vip_level;td(vip);
+const ban=document.createElement("div");ban.textContent=a.is_banned?(a.ban_until?("до "+new Date(a.ban_until*1000).toLocaleString()):"навсегда"):"нет";td(ban);
+const act=document.createElement("div");act.className="actions";
+const save=document.createElement("button");save.textContent="Сохранить";save.onclick=async()=>{try{await api("/api/v1/admin/accounts/"+a.id+"/update",{role:role.value,gcubes:parseAmount(gc.value),dress_tokens:parseAmount(dt.value),vip_level:Number(vip.value)});status("createStatus","Аккаунт "+a.username+" обновлён",true);load()}catch(e){status("createStatus",e.message)}};
+const reason=document.createElement("input");reason.placeholder="Причина бана";reason.style.width="120px";reason.style.flex="1";
+const duration=document.createElement("input");duration.placeholder="Секунды (пусто=навсегда)";duration.style.width="120px";duration.style.flex="1";
+const banBtn=document.createElement("button");banBtn.className="danger";banBtn.textContent="Бан";banBtn.onclick=async()=>{try{const seconds=duration.value.trim()===""?null:Number(duration.value);if(seconds!==null&&(!Number.isFinite(seconds)||seconds<0))throw Error("Некорректная длительность в секундах");await api("/api/v1/admin/accounts/"+a.id+"/ban",{duration_seconds:seconds,reason:reason.value});load()}catch(e){status("createStatus",e.message)}};
+const unban=document.createElement("button");unban.textContent="Разбан";unban.onclick=async()=>{try{await api("/api/v1/admin/accounts/"+a.id+"/unban",{});load()}catch(e){status("createStatus",e.message)}};
+const del=document.createElement("button");del.className="danger";del.textContent="Удалить";del.onclick=async()=>{if(!confirm("Удалить аккаунт "+a.username+"?"))return;try{await api("/api/v1/admin/accounts/"+a.id+"/delete",{});load()}catch(e){status("createStatus",e.message)}};
+act.append(save,reason,duration,banBtn,unban,del);td(act);root.append(tr)}}
+function parseAmount(v){const s=String(v).trim().toLowerCase();if(s==="∞"||s==="inf"||s==="infinity"||s==="unlimited"||s==="-1")return -1;const n=Number(s);if(!Number.isSafeInteger(n)||n<0)throw Error("Баланс должен быть целым числом или −1");return n}
+$("loginBtn").onclick=login;$("pass").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
+$("logout").onclick=()=>{token="";$("dashboard").classList.add("hidden");$("logout").classList.add("hidden");$("login").classList.remove("hidden")};
+$("refresh").onclick=load;
+$("create").onclick=async()=>{try{const d=await api("/api/v1/admin/accounts",{username:$("newName").value,password:$("newPass").value,role:$("newRole").value});status("createStatus","Создан аккаунт "+d.account.username,true);$("newPass").value="";load()}catch(e){status("createStatus",e.message)}};
+$("message").oninput=()=>$("preview").textContent=$("message").value||"Предпросмотр сообщения появится здесь.";
+$("broadcast").onclick=async()=>{try{const d=await api("/api/v1/admin/announcements",{game_id:$("target").value,message:$("message").value});status("broadcastStatus","Объявление #"+d.announcement.id+" записано в очередь чата",true);$("message").value="";$("preview").textContent="Предпросмотр сообщения появится здесь."}catch(e){status("broadcastStatus",e.message)}};
+</script></body></html>

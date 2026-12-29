@@ -1,0 +1,938 @@
+
+{
+  "g1008": {
+    "id": "g1008",
+    "name": {
+      "ru": "Bedwars",
+      "en": "Bed Wars",
+      "zh": "起床战争"
+    },
+    "has_asset_folder": true,
+    "asset_file_count": 665,
+    "asset_bytes": 15003874
+  },
+  "g1048": {
+    "id": "g1048",
+    "name": {
+      "ru": "Sky Block",
+      "en": "Sky Block",
+      "zh": "空岛生存"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1018": {
+    "id": "g1018",
+    "name": {
+      "ru": "Egg War",
+      "en": "Egg War",
+      "zh": "龙蛋战争"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1025": {
+    "id": "g1025",
+    "name": {
+      "ru": "Hero Tycoon 2",
+      "en": "Hero Tycoon 2",
+      "zh": "英雄大亨 2"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2020": {
+    "id": "g2020",
+    "name": {
+      "ru": "Pасти со мной",
+      "en": "Grow with Me",
+      "zh": "实习家长"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1054": {
+    "id": "g1054",
+    "name": {
+      "ru": "",
+      "en": "Lucky Block: Skywars",
+      "zh": "幸运方块: 空岛战争"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1014": {
+    "id": "g1014",
+    "name": {
+      "ru": "Побег из тюрьмы",
+      "en": "Jail Break",
+      "zh": "警匪大战"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2033": {
+    "id": "g2033",
+    "name": {
+      "ru": "",
+      "en": "Anime Fighting Simulator",
+      "zh": "动漫格斗模拟器"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2034": {
+    "id": "g2034",
+    "name": {
+      "ru": "ОСТРОВА",
+      "en": "BUILD AT SEA",
+      "zh": "海岛生存"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1047": {
+    "id": "g1047",
+    "name": {
+      "ru": "Realm City",
+      "en": "Realm City",
+      "zh": "领域之城"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1042": {
+    "id": "g1042",
+    "name": {
+      "ru": "Build and Shoot",
+      "en": "Build and Shoot",
+      "zh": "建造与射击"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1055": {
+    "id": "g1055",
+    "name": {
+      "ru": "",
+      "en": "WWE School Simulator",
+      "zh": "WWE学校模拟器"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1023": {
+    "id": "g1023",
+    "name": {
+      "ru": "Build Battle",
+      "en": "Build Battle",
+      "zh": "建造战争"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1037": {
+    "id": "g1037",
+    "name": {
+      "ru": "Hide And Seek 2",
+      "en": "Hide And Seek 2",
+      "zh": "躲猫猫2"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2035": {
+    "id": "g2035",
+    "name": {
+      "ru": "",
+      "en": "Vice City",
+      "zh": "罪恶都市"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1002": {
+    "id": "g1002",
+    "name": {
+      "ru": "Sky Wars",
+      "en": "Sky Wars",
+      "zh": "空岛战争"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1026": {
+    "id": "g1026",
+    "name": {
+      "ru": "TNT Tag",
+      "en": "TNT Tag",
+      "zh": "丢锅大战"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1009": {
+    "id": "g1009",
+    "name": {
+      "ru": "Murder Mystery",
+      "en": "Murder Mystery",
+      "zh": "神秘杀手"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1030": {
+    "id": "g1030",
+    "name": {
+      "ru": "Snowman Defender",
+      "en": "Snowman Defender",
+      "zh": "保卫雪人"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1027": {
+    "id": "g1027",
+    "name": {
+      "ru": "Sky Royale",
+      "en": "Sky Royale",
+      "zh": "空岛乱斗"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1020": {
+    "id": "g1020",
+    "name": {
+      "ru": "Мини-город",
+      "en": "Mini Town",
+      "zh": "迷你小镇"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1015": {
+    "id": "g1015",
+    "name": {
+      "ru": "Treasure Hunter",
+      "en": "Treasure Hunter",
+      "zh": "夺宝奇兵"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2030": {
+    "id": "g2030",
+    "name": {
+      "ru": "Ниндзя: Скайрим",
+      "en": "Ninja: Skyrim",
+      "zh": "忍者传说"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1019": {
+    "id": "g1019",
+    "name": {
+      "ru": "Атака Пришельцев",
+      "en": "Aliens Attack",
+      "zh": "异星入侵"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1024": {
+    "id": "g1024",
+    "name": {
+      "ru": "Gem Knight",
+      "en": "Gem Knight",
+      "zh": "宝石骑士"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2013": {
+    "id": "g2013",
+    "name": {
+      "ru": "Destiny Castle 2",
+      "en": "Destiny Castle 2",
+      "zh": "命运城堡2"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1041": {
+    "id": "g1041",
+    "name": {
+      "ru": "Bird Simulator",
+      "en": "Bird Simulator",
+      "zh": "小鸟模拟器"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1016": {
+    "id": "g1016",
+    "name": {
+      "ru": "PUBG Battle Field",
+      "en": "PUBG:Battle Field",
+      "zh": "绝地战场"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1051": {
+    "id": "g1051",
+    "name": {
+      "ru": "The Walking Dead",
+      "en": "The Walking Dead",
+      "zh": "行尸走肉"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1032": {
+    "id": "g1032",
+    "name": {
+      "ru": "Blockman Strike",
+      "en": "Blockman Strike",
+      "zh": "武装冲突"
+    },
+    "has_asset_folder": true,
+    "asset_file_count": 2,
+    "asset_bytes": 74302
+  },
+  "g1057": {
+    "id": "g1057",
+    "name": {
+      "ru": "TD: Angry Pets",
+      "en": "TD: Angry Pets",
+      "zh": "塔防：愤怒的宠物"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1036": {
+    "id": "g1036",
+    "name": {
+      "ru": "Ender vs Slender",
+      "en": "Ender vs Slender",
+      "zh": "末影VS鬼影"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1001": {
+    "id": "g1001",
+    "name": {
+      "ru": "Голодные Игры",
+      "en": "Survival Games",
+      "zh": "饥饿游戏"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1028": {
+    "id": "g1028",
+    "name": {
+      "ru": "Ultimate Fighting",
+      "en": "Ultimate Fighting",
+      "zh": "武道大会"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1013": {
+    "id": "g1013",
+    "name": {
+      "ru": "Zombie Infecting",
+      "en": "Zombie Infecting",
+      "zh": "生化危机"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1053": {
+    "id": "g1053",
+    "name": {
+      "ru": "Battle Royale",
+      "en": "Battle Royale",
+      "zh": "绝地吃鸡"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1029": {
+    "id": "g1029",
+    "name": {
+      "ru": "Mega Walls",
+      "en": "Mega Walls",
+      "zh": "超级战墙"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1017": {
+    "id": "g1017",
+    "name": {
+      "ru": "Прятки",
+      "en": "Hide and Seek",
+      "zh": "躲猫猫"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2021": {
+    "id": "g2021",
+    "name": {
+      "ru": "Block Dungeon",
+      "en": "Block Dungeon",
+      "zh": "方块地下城"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1021": {
+    "id": "g1021",
+    "name": {
+      "ru": "Радужный паркур",
+      "en": "Rainbow Parkour",
+      "zh": "彩虹跑酷"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1022": {
+    "id": "g1022",
+    "name": {
+      "ru": "Capture Flag",
+      "en": "Capture Flag",
+      "zh": "职业夺旗"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1031": {
+    "id": "g1031",
+    "name": {
+      "ru": "Ranchers",
+      "en": "Ranchers",
+      "zh": "大农场主"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1011": {
+    "id": "g1011",
+    "name": {
+      "ru": "Snowball Battle",
+      "en": "Snowball Battle",
+      "zh": "雪球大作战"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1007": {
+    "id": "g1007",
+    "name": {
+      "ru": "Bow Spleef",
+      "en": "Bow Spleef",
+      "zh": "弓箭版掘一死战"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2004": {
+    "id": "g2004",
+    "name": {
+      "ru": "Sky Divers",
+      "en": "Sky Divers",
+      "zh": "Sky Divers"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g1010": {
+    "id": "g1010",
+    "name": {
+      "ru": "TNT Run",
+      "en": "TNT Run",
+      "zh": "TNT跑酷"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20016448": {
+    "id": "g20016448",
+    "name": {
+      "ru": "",
+      "en": "Blocky Gladiators ",
+      "zh": "方块角斗士"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2007": {
+    "id": "g2007",
+    "name": {
+      "ru": "Hell Invasion",
+      "en": "Hell Invasion",
+      "zh": "地狱入侵"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2001": {
+    "id": "g2001",
+    "name": {
+      "ru": "Voyage Era",
+      "en": "Voyage Era",
+      "zh": "大航海时代"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2017": {
+    "id": "g2017",
+    "name": {
+      "ru": "Glory of Hero",
+      "en": "Glory of Hero",
+      "zh": "英雄荣耀"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2019": {
+    "id": "g2019",
+    "name": {
+      "ru": "",
+      "en": "Super Man Tales",
+      "zh": "马奥逐星大冒险"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2000931": {
+    "id": "g2000931",
+    "name": {
+      "ru": "",
+      "en": "Super Hero Conflict",
+      "zh": "超级英雄大战"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20017812": {
+    "id": "g20017812",
+    "name": {
+      "ru": "",
+      "en": "CASTLE RUSH",
+      "zh": "争夺城堡"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2003": {
+    "id": "g2003",
+    "name": {
+      "ru": "Racing Parkour",
+      "en": "Racing Parkour",
+      "zh": "竞速跑酷"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2014": {
+    "id": "g2014",
+    "name": {
+      "ru": "Ultimate Rush",
+      "en": "Ultimate Rush",
+      "zh": "极限跑酷"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2008": {
+    "id": "g2008",
+    "name": {
+      "ru": "Wool War",
+      "en": "Wool War",
+      "zh": "羊毛战争"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20001153": {
+    "id": "g20001153",
+    "name": {
+      "ru": "",
+      "en": "Clan Wars",
+      "zh": "团队战争"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20001777": {
+    "id": "g20001777",
+    "name": {
+      "ru": "",
+      "en": "Maze PVP",
+      "zh": "迷宫战争"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2018": {
+    "id": "g2018",
+    "name": {
+      "ru": "Outlast the Dawn",
+      "en": "Outlast the Dawn",
+      "zh": "黎明逃生"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2006": {
+    "id": "g2006",
+    "name": {
+      "ru": "Rush Ladder",
+      "en": "Rush Ladder",
+      "zh": "极速飞梯"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20021840": {
+    "id": "g20021840",
+    "name": {
+      "ru": "",
+      "en": "Juggernaut",
+      "zh": "剑圣"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20001143": {
+    "id": "g20001143",
+    "name": {
+      "ru": "",
+      "en": "Desert Legends\n",
+      "zh": "沙漠传说"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2012": {
+    "id": "g2012",
+    "name": {
+      "ru": "Grand Champions",
+      "en": "Grand Champions",
+      "zh": "勇者之路"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20010744": {
+    "id": "g20010744",
+    "name": {
+      "ru": "",
+      "en": "1v1",
+      "zh": "1v1"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2002": {
+    "id": "g2002",
+    "name": {
+      "ru": "Transparent War",
+      "en": "Transparent War",
+      "zh": "透明战争"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2016": {
+    "id": "g2016",
+    "name": {
+      "ru": "Duel in The Forbidden",
+      "en": "Duel in The Forbidden",
+      "zh": "决战紫禁之巅"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20021301": {
+    "id": "g20021301",
+    "name": {
+      "ru": "",
+      "en": "Mario go up",
+      "zh": "马里奥跑酷"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20001150": {
+    "id": "g20001150",
+    "name": {
+      "ru": "",
+      "en": "Blocky Fighters",
+      "zh": "方块战士"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20000317": {
+    "id": "g20000317",
+    "name": {
+      "ru": "",
+      "en": "Bed Wars Hospital",
+      "zh": "医院起床战争"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20047352": {
+    "id": "g20047352",
+    "name": {
+      "ru": "",
+      "en": "跑酷模板_663",
+      "zh": "跑酷模板"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20002989": {
+    "id": "g20002989",
+    "name": {
+      "ru": "",
+      "en": "Piranha Park",
+      "zh": "食人花公园"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2005": {
+    "id": "g2005",
+    "name": {
+      "ru": "Cake War",
+      "en": "Cake War",
+      "zh": "蛋糕战争"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2010": {
+    "id": "g2010",
+    "name": {
+      "ru": "Flower Thief",
+      "en": "Flower Thief",
+      "zh": "踩花大盗"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20001152": {
+    "id": "g20001152",
+    "name": {
+      "ru": "",
+      "en": "Sumo",
+      "zh": "相扑"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20000791": {
+    "id": "g20000791",
+    "name": {
+      "ru": "",
+      "en": "Threw The Bombs",
+      "zh": "扔炸弹"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20001842": {
+    "id": "g20001842",
+    "name": {
+      "ru": "",
+      "en": "Quest Race by YLO",
+      "zh": "追逐赛 YLO"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20000500": {
+    "id": "g20000500",
+    "name": {
+      "ru": "",
+      "en": "The Bridge",
+      "zh": "桥"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2009": {
+    "id": "g2009",
+    "name": {
+      "ru": "Egg Catcher",
+      "en": "Egg Catcher",
+      "zh": "龙蛋捕手"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20000031": {
+    "id": "g20000031",
+    "name": {
+      "ru": "",
+      "en": "Secret Mission",
+      "zh": "夺宝特工"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20001151": {
+    "id": "g20001151",
+    "name": {
+      "ru": "",
+      "en": "Mobile Legends",
+      "zh": "手机英雄联盟"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20000367": {
+    "id": "g20000367",
+    "name": {
+      "ru": "",
+      "en": "Desert Islands v2",
+      "zh": "荒岛v2"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20001154": {
+    "id": "g20001154",
+    "name": {
+      "ru": "",
+      "en": "EGG TO EGG",
+      "zh": "蛋蛋战争"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g20000200": {
+    "id": "g20000200",
+    "name": {
+      "ru": "",
+      "en": "TNT WARS by YLO",
+      "zh": "TNT战争by YLO"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2000523": {
+    "id": "g2000523",
+    "name": {
+      "ru": "",
+      "en": "Egypt Style Bedwars",
+      "zh": "埃及起床战争"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  },
+  "g2015": {
+    "id": "g2015",
+    "name": {
+      "ru": "Jumping Holes",
+      "en": "Jumping Holes",
+      "zh": "跳跳乐"
+    },
+    "has_asset_folder": false,
+    "asset_file_count": 0,
+    "asset_bytes": 0
+  }
+}

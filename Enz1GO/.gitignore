@@ -1,0 +1,58 @@
+
+# Local runtime / account data
+local_lan/data/*
+!local_lan/data/games.json
+local_lan/downloads/
+local_lan/*.log
+local_lan/*.txt
+local_lan/*.sqlite
+local_lan/*.sqlite3
+local_lan/*.db
+local_lan/server.py.bak*
+*.log
+
+# World data / extracted assets / APKs
+incoming/g1048.10161/
+incoming/**/*.mca
+incoming/**/*.schematic
+incoming/**/*.nbt
+incoming/**/*.zip
+incoming/**/*.7z
+incoming/**/*.rar
+incoming/**/*.apk
+incoming/**/*.xapk
+unpacked/
+*.apk
+*.aab
+*.xapk
+
+# Android and Python build outputs
+mobile/.gradle/
+mobile/.kotlin/
+mobile/build/
+mobile/app/build/
+.gradle/
+build/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local tools and SDK installations
+tools/
+*.zip
+*.exe
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*initial_password*
